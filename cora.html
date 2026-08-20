@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>❤️ My Genesis</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        /* Texto superior */
+        h1 {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+
+            text-align: center;
+
+            color: #F7A8C8;
+            font-family: "Segoe Script", "Brush Script MT", cursive;
+            font-size: 34px;
+
+            text-shadow:
+                0 0 5px #F7A8C8,
+                0 0 15px #F7A8C8;
+
+            z-index: 10;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mensaje -->
+    <h1>I love you so much, my Genesis</h1>
+
+    <!-- Lienzo donde se dibuja el corazón -->
+    <canvas id="canvas"></canvas>
+
+
+    <script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        /* Tamaño de la pantalla */
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        /* Rosa pastel */
+        const ROSA = "#F7A8C8";
+
+        /* Variables de animación */
+        let i = 0;
+        const TOTAL = 180;
+
+
+        /* Dibujar pequeña estrella */
+        function dibujarEstrella(x, y) {
+
+            ctx.save();
+
+            ctx.translate(x, y);
+
+            ctx.strokeStyle = ROSA;
+            ctx.lineWidth = 1;
+
+            for (let j = 0; j < 8; j++) {
+
+                ctx.beginPath();
+
+                ctx.moveTo(0, 0);
+                ctx.lineTo(5, 0);
+
+                ctx.stroke();
+
+                ctx.rotate(Math.PI / 4);
+            }
+
+            ctx.restore();
+        }
+
+
+        /* Dibujar corazón */
+        function dibujar() {
+
+            if (i >= TOTAL) {
+                return;
+            }
+
+            /*
+                Fórmula matemática del corazón
+            */
+
+            const angle =
+                i * (Math.PI * 2) / TOTAL;
+
+            const x =
+                16 * Math.pow(Math.sin(angle), 3) * 18;
+
+            const y =
+                (
+                    13 * Math.cos(angle)
+                    - 5 * Math.cos(2 * angle)
+                    - 2 * Math.cos(3 * angle)
+                    - Math.cos(4 * angle)
+                ) * 18;
+
+
+            /* Centro de la pantalla */
+
+            const centroX =
+                canvas.width / 2;
+
+            const centroY =
+                canvas.height / 2 + 40;
+
+
+            /* Dibujar línea */
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                centroX,
+                centroY
+            );
+
+            ctx.lineTo(
+                centroX + x,
+                centroY - y
+            );
+
+            ctx.strokeStyle = ROSA;
+
+            ctx.lineWidth = 1;
+
+            ctx.shadowColor = ROSA;
+            ctx.shadowBlur = 5;
+
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+
+
+            /* Dibujar estrella */
+
+            dibujarEstrella(
+                centroX + x,
+                centroY - y
+            );
+
+
+            /* Siguiente punto */
+
+            i++;
+
+            setTimeout(dibujar, 20);
+        }
+
+
+        /* Iniciar animación */
+
+        dibujar();
+
+
+        /* Ajustar cuando cambia el tamaño de la ventana */
+
+        window.addEventListener("resize", () => {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
